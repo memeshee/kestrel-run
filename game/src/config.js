@@ -5,7 +5,7 @@ export const VIEW = { w: 1280, h: 720 };
 export const DPR = 2;                    // the canvas is drawn at 2x and shown at 1280x720
 export const STEP = 1 / 60;              // the simulation runs on a fixed 60 Hz step
 export const METERS_PER_PX = 0.28;       // so a 218 px/s car reads 220 km/h
-export const CAR_SCALE = 1.45;           // the drawn car is 1.45x its collision footprint
+export const CAR_SCALE = 1.55;           // the drawn car is 1.55x its collision footprint
 
 // The circuit, clockwise, as [x, y, roadWidth] control points. The first point is midway
 // down the start/finish straight; the spline closes the loop. Width pinches at the tight

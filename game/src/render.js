@@ -212,6 +212,30 @@ function drawStreaks(ctx, car) {
   }
 }
 
+function drawPlayerMarker(ctx, car, time) {
+  const bob = Math.sin(time * 3.4) * 2.5;
+  const y = car.y - 50 + bob;
+  ctx.save();
+  ctx.translate(car.x, y);
+  ctx.beginPath();
+  ctx.moveTo(0, 13);
+  ctx.lineTo(-11, -9);
+  ctx.lineTo(0, -3);
+  ctx.lineTo(11, -9);
+  ctx.closePath();
+  ctx.fillStyle = '#ff5a4e';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(30,12,14,0.85)';
+  ctx.lineWidth = 2.6;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  ctx.fillStyle = '#fff3e4';
+  ctx.beginPath();
+  ctx.arc(0, -1, 2.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
 export class Renderer {
   constructor(track) {
     this.track = track;
@@ -234,18 +258,21 @@ export class Renderer {
       ctx.strokeStyle = COLOR.coral;
       ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.arc(race.player.x, race.player.y, 34, 0, Math.PI * 2);
+      ctx.arc(race.player.x, race.player.y, 43, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.globalAlpha = 0.18;
+      ctx.globalAlpha = 0.22;
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.arc(race.player.x, race.player.y, 38, 0, Math.PI * 2);
+      ctx.arc(race.player.x, race.player.y, 47, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
 
     for (const car of order) drawCarBody(ctx, car);
+    if (race.player && race.state !== 'title' && race.state !== 'results') {
+      drawPlayerMarker(ctx, race.player, time);
+    }
     race.effects.draw(ctx);
     drawTunnelCeiling(ctx, this.track);
     drawVignette(ctx);

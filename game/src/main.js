@@ -10,7 +10,7 @@ import { Input } from './input.js';
 import { Sound } from './audio.js';
 import { applyShot } from './shots.js';
 import { Driver } from './ai.js';
-import { drawBanner, drawHud, drawPause, drawResults, drawTitle } from './hud.js';
+import { drawBanner, drawCountdown, drawHud, drawPause, drawResults, drawTitle } from './hud.js';
 
 const canvas = document.getElementById('game');
 canvas.width = VIEW.w * DPR;
@@ -47,7 +47,10 @@ function paint(overlay) {
   drawHud(ctx, race, clock, renderer.gantry ? renderer.gantry.lights : null);
   if (mode === 'pause') drawPause(ctx);
   else if (mode === 'results') drawResults(ctx, race, clock);
-  else drawBanner(ctx, race, clock);
+  else {
+    drawCountdown(ctx, race, clock);
+    drawBanner(ctx, race, clock);
+  }
 }
 
 function step(dt) {

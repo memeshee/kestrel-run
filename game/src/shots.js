@@ -90,10 +90,10 @@ export function applyShot(race, name, seed = 1) {
   const hairpin = sAt(track, ...fromLayout(1005, 486));
 
   if (name === 'cover') {
-    place(track, player, 58, -16, 207, 0, 1);
-    place(track, viper, 72, 17, 211, 0, 1);
-    place(track, ghost, 8, 5, 196, 0, 1);
-    place(track, sunbird, -44, -22, 193, 0, 1);
+    place(track, player, 20, -23, 207, 0, 1);
+    place(track, viper, 92, 21, 211, 0, 1);
+    place(track, ghost, -55, 6, 196, 0, 1);
+    place(track, sunbird, -130, -23, 193, 0, 1);
     // the line they have just crossed, and the rubber laid down to it
     trail(race, track, L - 200, L - 4, (t) => -4 + Math.sin(t * Math.PI) * 12, 0.9);
     race.raceTime = 24.8;

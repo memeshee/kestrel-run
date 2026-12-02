@@ -157,6 +157,37 @@ export function drawHud(ctx, race, time, gantry) {
   }
 }
 
+export function drawCountdown(ctx, race, time) {
+  if (!race || race.state !== 'countdown') return;
+  const n = Math.ceil(race.countdown - 0.6);
+  if (n < 1 || n > 3) return;
+  const frac = 1 - ((race.countdown - 0.6) % 1);
+  const scale = 1.42 - Math.min(1, frac * 4.5) * 0.42;
+  ctx.save();
+  ctx.translate(640, 296);
+  ctx.scale(scale, scale);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `bold 156px ${FONT}`;
+  ctx.lineWidth = 16;
+  ctx.strokeStyle = 'rgba(18,8,14,0.82)';
+  ctx.strokeText(String(n), 0, 0);
+  const g = ctx.createLinearGradient(0, -74, 0, 74);
+  g.addColorStop(0, '#fff2d8');
+  g.addColorStop(0.6, '#ff9d5c');
+  g.addColorStop(1, '#ff5a4e');
+  ctx.fillStyle = g;
+  ctx.fillText(String(n), 0, 0);
+  ctx.restore();
+
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(255,232,206,0.9)';
+  ctx.font = `bold 19px ${FONT}`;
+  ctx.fillText('HOLD THE REVS', 640, 396);
+  ctx.restore();
+}
+
 export function drawBanner(ctx, race, time) {
   if (!race.banner) return;
   const b = race.banner;

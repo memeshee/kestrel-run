@@ -9,10 +9,10 @@ import { Effects, SkidLayer } from './effects.js';
 import { clamp, wrapAngle } from './util.js';
 
 const GRID = [
-  { s: -30, lat: -18 },
-  { s: -30, lat: 18 },
-  { s: -76, lat: -18 },
-  { s: -76, lat: 18 },
+  { s: -30, lat: -22 },
+  { s: -30, lat: 22 },
+  { s: -82, lat: -22 },
+  { s: -82, lat: 22 },
 ];
 
 export class Race {
@@ -118,6 +118,7 @@ export class Race {
         this.state = 'racing';
         this.raceTime = 0;
         this.events.push({ type: 'go' });
+        this.setBanner('GO!', 0.95, true);
         this.launchSmoke = 0.55;
       }
       return;

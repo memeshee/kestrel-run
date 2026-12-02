@@ -524,10 +524,14 @@ export function buildScenery(track, seed = 7) {
     ctx.lineWidth = 2;
     ctx.stroke();
   }
-  // the mouth: a dark band across the road at each end
+  // the mouth: a stone rim and a dark band across the road at each end
   for (const dx of [-tlen / 2, tlen / 2]) {
-    ctx.fillStyle = 'rgba(22,14,18,0.55)';
-    ctx.fillRect(dx - 5, -mid.half, 10, mid.half * 2);
+    ctx.fillStyle = '#a8553a';
+    ctx.fillRect(dx - 7, -mid.half - 7, 14, mid.half * 2 + 14);
+    ctx.fillStyle = '#c26b46';
+    ctx.fillRect(dx - 7, -mid.half - 7, 3, mid.half * 2 + 14);
+    ctx.fillStyle = 'rgba(22,14,18,0.62)';
+    ctx.fillRect(dx - 2, -mid.half, 4, mid.half * 2);
   }
   ctx.restore();
 
@@ -547,9 +551,9 @@ export function drawTunnelCeiling(ctx, track) {
   ctx.translate(mid.x, mid.y);
   ctx.rotate(mid.angle);
   const g = ctx.createLinearGradient(0, -mid.half, 0, mid.half);
-  g.addColorStop(0, 'rgba(16,10,14,0.62)');
-  g.addColorStop(0.5, 'rgba(16,10,14,0.38)');
-  g.addColorStop(1, 'rgba(16,10,14,0.62)');
+  g.addColorStop(0, 'rgba(16,10,14,0.46)');
+  g.addColorStop(0.5, 'rgba(16,10,14,0.24)');
+  g.addColorStop(1, 'rgba(16,10,14,0.46)');
   ctx.fillStyle = g;
   ctx.fillRect(-len / 2, -mid.half, len, mid.half * 2);
   // ceiling lamps
